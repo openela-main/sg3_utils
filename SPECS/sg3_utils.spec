@@ -4,7 +4,7 @@
 Summary: Utilities for devices that use SCSI command sets
 Name:    sg3_utils
 Version: 1.48
-Release: 10%{?dist}
+Release: 10%{?dist}.1
 License: GPL-2.0-or-later AND BSD-2-Clause
 URL:     https://sg.danny.cz/sg/sg3_utils.html
 Source0: https://sg.danny.cz/sg/p/sg3_utils-%{version}.tar.xz
@@ -21,13 +21,18 @@ Patch3: RHEL-125869-Update-sg_safte.c-to-update-short-option-of-version.patch
 # https://redhat.atlassian.net/browse/RHEL-69439
 Patch4: RHEL-69439-Update-sg_rdac.c-to-accept--help-or--h-without-erro.patch
 # https://redhat.atlassian.net/browse/RHEL-119246
-# https://redhat.aslassian.net/browse/RHEL-123748
+# https://redhat.atlassian.net/browse/RHEL-123748
 Patch5: RHEL-119246-1-sg_inq-fix-missing-output-fields-in--export-format.patch
 # https://redhat.atlassian.net/browse/RHEL-119246
-# https://redhat.aslassian.net/browse/RHEL-123748
+# https://redhat.atlassian.net/browse/RHEL-123748
 Patch6: RHEL-119246-2-sg_inq-re-add-Unit-serial-number-field.patch
-# https://redhat.aslassian.net/browse/RHEL-188083
+# https://redhat.atlassian.net/browse/RHEL-188083
 Patch7: RHEL-188083-sg_inq-export-output-conformance-for-SCSI-name-string-and-ATA-fields.patch
+# https://redhat.atlassian.net/browse/RHEL-262867
+Patch8: RHEL-261867-1-rescan-scsi-bus.sh.8-add-description-and-examples.patch
+Patch9: RHEL-261867-2-doc-remove-external-links-from-man-pages-and-test-da.patch
+# https://redhat.atlassian.net/browse/RHEL-261875
+Patch10: RHEL-261875-sg_inq-avoid-including-0-bytes-in-SCSI-name-strings.patch
 
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 BuildRequires: make
@@ -144,6 +149,10 @@ install -p -m 755 scripts/fc_wwpn_id %{buildroot}%{_udevlibdir}
 
 
 %changelog
+* Wed Sep 23 2026 Paul Evans <pevans@redhat.com> - 1.48-10.1
+- rescan-scsi-bus.sh.8 manpage links to external domain (RHEL-261867)
+- sg_inq: avoid including NULL-bytes in SCSI name strings (RHEL-261875)
+
 * Thu Jun 25 2026 Paul Evans <pevans@redhat.com> - 1.48-10
 - sg_inq output conformance for SCSI name string and ATA fields (RHEL-188083)
 
