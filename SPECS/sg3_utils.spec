@@ -3,7 +3,7 @@
 Summary: Utilities for devices that use SCSI command sets
 Name: sg3_utils
 Version: 1.44
-Release: 6%{?dist}.1
+Release: 6%{?dist}.2
 License: GPLv2+ and BSD
 Group: Applications/System
 Source0: http://sg.danny.cz/sg/p/sg3_utils-%{version}.tar.xz
@@ -25,6 +25,11 @@ Patch3: fc_wwpn_id-non_FC-devices.patch
 Patch4: sg_ses-1.45-page_control_data_args.patch
 # https://redhat.atlassian.net/browse/RHEL-188162
 Patch5: RHEL-188162-sg_inq-export-output-conformance-for-SCSI-name-string-and-ATA-fields.patch
+# https://redhat.atlassian.net/browse/RHEL-261945
+Patch6: RHEL-261945-1-rescan-scsi-bus.sh.8-add-description-and-examples.patch
+Patch7: RHEL-261945-2-doc-remove-external-links-from-man-pages-and-test-da.patch
+# https://redhat.atlassian.net/browse/RHEL-262000
+Patch8: RHEL-262000-sg_inq-avoid-including-0-bytes-in-SCSI-name-strings.patch
 
 URL: http://sg.danny.cz/sg/sg3_utils.html
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
@@ -119,6 +124,10 @@ install -p -m 755 scripts/fc_wwpn_id $RPM_BUILD_ROOT/usr/lib/udev
 
 
 %changelog
+* Wed Sep 23 2026 Paul Evans <pevans@redhat.com> - 1.44-6.2
+- rescan-scsi-bus.sh.8 manpage links to external domain (RHEL-261945)
+- sg_inq: avoid including NULL-bytes in SCSI name strings (RHEL-262000)
+
 * Thu Jun 25 2026 Paul Evans <pevans@redhat.com> - 1.44-6.1
 - sg_inq output conformance for SCSI name string and ATA fields (RHEL-188162)
 
